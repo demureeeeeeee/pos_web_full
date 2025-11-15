@@ -1,0 +1,21 @@
+services:
+  - type: postgres
+    name: pos_web-db
+    plan: starter
+
+  - type: web_service
+    name: pos_web-server
+    env: node
+    repo: <GIT_REPO>
+    branch: main
+    buildCommand: "cd server && npm install"
+    startCommand: "cd server && npm start"
+    plan: starter
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pos_web-db
+          property: connectionString
+      - key: JWT_SECRET
+        value: "change_this_to_a_secure_secret"
+    autoDeploy: true
